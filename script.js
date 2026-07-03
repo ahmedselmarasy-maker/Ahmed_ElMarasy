@@ -20,13 +20,16 @@ function initLoader() {
   const loader = document.getElementById('loader');
   document.body.classList.add('loading');
 
-  setTimeout(() => loader.classList.add('exit'), 1400);
+  const holdMs = 2800;
+  const curtainMs = 900;
+
+  setTimeout(() => loader.classList.add('exit'), holdMs);
 
   setTimeout(() => {
     loader.classList.add('hidden');
     document.body.classList.remove('loading');
     triggerHeroAnimations();
-  }, 2400);
+  }, holdMs + curtainMs + 300);
 }
 
 function triggerHeroAnimations() {
