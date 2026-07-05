@@ -1083,6 +1083,10 @@ body.nav-open .nav-overlay {
   cursor: pointer;
 }
 
+.work-card-image--short {
+  aspect-ratio: 9/16;
+}
+
 .work-thumbnail {
   width: 100%;
   height: 100%;
