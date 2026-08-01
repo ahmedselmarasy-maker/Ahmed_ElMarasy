@@ -47,6 +47,8 @@ html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--accent) var(--bg-primary);
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -54,7 +56,6 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.7;
-  overflow-x: hidden;
   cursor: none;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -266,8 +267,8 @@ img { max-width: 100%; display: block; }
 .nav {
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
+  width: 100%;
   z-index: 1000;
   height: var(--nav-height);
   display: flex;
