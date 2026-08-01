@@ -47,8 +47,8 @@ html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--accent) var(--bg-primary);
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
+  overflow-y: scroll;
+  overflow-x: clip;
 }
 
 body {
@@ -61,12 +61,13 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-body.nav-open {
+body.scroll-locked {
   overflow: hidden;
+  padding-right: var(--scrollbar-compensation, 0px);
 }
 
-body.loading {
-  overflow: hidden;
+body.scroll-locked .nav {
+  padding-right: calc(40px + var(--scrollbar-compensation, 0px));
 }
 
 ::selection {
@@ -267,7 +268,7 @@ img { max-width: 100%; display: block; }
 .nav {
   position: fixed;
   top: 0;
-  inset-inline: 0;
+  left: 0;
   width: 100%;
   z-index: 1000;
   height: var(--nav-height);
@@ -275,6 +276,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: space-between;
   padding: 0 40px;
+  box-sizing: border-box;
   transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
 }
 
@@ -1079,13 +1081,13 @@ body.nav-open .nav-overlay {
 
 .work-card-image {
   position: relative;
-  aspect-ratio: 16/10;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   cursor: pointer;
 }
 
 .work-card-image--short {
-  aspect-ratio: 9/16;
+  aspect-ratio: 16 / 10;
 }
 
 .work-thumbnail {
@@ -1652,9 +1654,12 @@ body.nav-open .nav-overlay {
     width: 100%;
   }
 
-  .services-grid,
-  .work-grid {
+  .services-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .process-timeline {
@@ -1717,6 +1722,10 @@ body.nav-open .nav-overlay {
   .nav {
     padding: 0 16px;
     padding-top: env(safe-area-inset-top, 0);
+  }
+
+  body.scroll-locked .nav {
+    padding-right: calc(16px + var(--scrollbar-compensation, 0px));
   }
 
   .nav-logo {
@@ -1844,10 +1853,14 @@ body.nav-open .nav-overlay {
     grid-template-columns: 1fr;
   }
 
-  .services-grid,
-  .work-grid {
+  .services-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
   }
 
   .work-filters {
@@ -1881,8 +1894,9 @@ body.nav-open .nav-overlay {
     gap: 10px;
   }
 
-  .work-card-image {
-    aspect-ratio: 16 / 9;
+  .work-card-image,
+  .work-card-image--short {
+    aspect-ratio: 16 / 10;
   }
 
   .process-timeline {

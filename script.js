@@ -15,10 +15,34 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
 });
 
+/* ---- Scroll lock (keeps layout stable when scrollbar hides) ---- */
+function getScrollbarWidth() {
+  return window.innerWidth - document.documentElement.clientWidth;
+}
+
+function lockScroll() {
+  document.documentElement.style.setProperty('--scrollbar-compensation', getScrollbarWidth() + 'px');
+  document.body.classList.add('scroll-locked');
+}
+
+function unlockScroll() {
+  document.body.classList.remove('scroll-locked');
+  document.documentElement.style.setProperty('--scrollbar-compensation', '0px');
+}
+
 /* ---- Loader ---- */
 function initLoader() {
   const loader = document.getElementById('loader');
-  document.body.classList.add('loading');
+  const preventScroll = (e) => e.preventDefault();
+  const preventKeys = (e) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+      e.preventDefault();
+    }
+  };
+
+  document.addEventListener('wheel', preventScroll, { passive: false });
+  document.addEventListener('touchmove', preventScroll, { passive: false });
+  document.addEventListener('keydown', preventKeys);
 
   const holdMs = 2800;
   const curtainMs = 900;
@@ -27,7 +51,9 @@ function initLoader() {
 
   setTimeout(() => {
     loader.classList.add('hidden');
-    document.body.classList.remove('loading');
+    document.removeEventListener('wheel', preventScroll);
+    document.removeEventListener('touchmove', preventScroll);
+    document.removeEventListener('keydown', preventKeys);
     triggerHeroAnimations();
   }, holdMs + curtainMs + 300);
 }
@@ -82,6 +108,7 @@ function initNavigation() {
     toggle.classList.remove('active');
     links.classList.remove('open');
     document.body.classList.remove('nav-open');
+    unlockScroll();
     overlay?.setAttribute('aria-hidden', 'true');
   }
 
@@ -89,6 +116,7 @@ function initNavigation() {
     toggle.classList.add('active');
     links.classList.add('open');
     document.body.classList.add('nav-open');
+    lockScroll();
     overlay?.setAttribute('aria-hidden', 'false');
   }
 
@@ -313,7 +341,7 @@ function initVideoModal() {
   function closeModal() {
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    unlockScroll();
     iframe.src = '';
   }
 
@@ -321,7 +349,7 @@ function initVideoModal() {
     iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    lockScroll();
   };
 
   closeBtn.addEventListener('click', closeModal);
